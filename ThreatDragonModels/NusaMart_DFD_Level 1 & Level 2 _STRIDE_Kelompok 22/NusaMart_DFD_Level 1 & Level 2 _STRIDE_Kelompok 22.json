@@ -20,12 +20,12 @@
         "cells": [
           {
             "position": {
-              "x": 1182.5,
-              "y": 751
+              "x": 1172.5,
+              "y": 891.0000000000006
             },
             "size": {
               "width": 370,
-              "height": 320
+              "height": 170
             },
             "attrs": {
               "label": {
@@ -44,8 +44,7 @@
               "hasOpenThreats": false,
               "crossingFlows": [],
               "containedElements": [
-                "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71",
-                "c252739b-66a3-44fa-9fd5-c38fd1159c6b"
+                "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
               ]
             }
           },
@@ -95,8 +94,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "20056639-189a-48e7-a2e0-43f6e42e1a79",
             "zIndex": -1,
+            "id": "20056639-189a-48e7-a2e0-43f6e42e1a79",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB5",
@@ -1276,8 +1275,8 @@
           },
           {
             "position": {
-              "x": 1270,
-              "y": 940
+              "x": 1260,
+              "y": 933.5000000000006
             },
             "size": {
               "width": 195,
@@ -2383,8 +2382,8 @@
           },
           {
             "position": {
-              "x": 1302.5,
-              "y": 777
+              "x": 1292.5,
+              "y": 693
             },
             "size": {
               "width": 130,
@@ -2736,6 +2735,130 @@
             "data": {
               "type": "tm.Store",
               "name": "D3 Log Aplikasi",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 772.5,
+              "y": 958.5000000000006
+            },
+            "size": {
+              "width": 170,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D5 Konfigurasi &\nRahasia Integrasi"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "991c5ece-201d-4692-bd81-8a9439ee2ff4"
+                },
+                {
+                  "group": "right",
+                  "id": "bd737a11-3f9c-4e0c-825e-fba71b9a23d2"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3ab344c7-dac8-49d9-8b3a-b777123c28a5"
+                },
+                {
+                  "group": "left",
+                  "id": "0a3be571-efff-46b8-82a4-5aa6765e1e94"
+                }
+              ]
+            },
+            "id": "b142d4ae-7d6b-4ba8-9a26-e1621982229f",
+            "zIndex": 14,
+            "data": {
+              "type": "tm.Store",
+              "name": "D5 Konfigurasi &\nRahasia Integrasi",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
