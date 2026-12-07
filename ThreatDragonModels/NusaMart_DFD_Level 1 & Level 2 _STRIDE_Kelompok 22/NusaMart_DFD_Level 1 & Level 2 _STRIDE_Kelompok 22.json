@@ -34,8 +34,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "85c810b3-cb4c-4369-901c-0f97292124be",
             "zIndex": -1,
+            "id": "85c810b3-cb4c-4369-901c-0f97292124be",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB2",
@@ -51,12 +51,12 @@
           },
           {
             "position": {
-              "x": 1245,
-              "y": 230.00000000000023
+              "x": 1215,
+              "y": 230.00000000000068
             },
             "size": {
               "width": 330,
-              "height": 320
+              "height": 160
             },
             "attrs": {
               "label": {
@@ -65,8 +65,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "89731abb-906e-46fb-b5ab-0c5d7445af2a",
             "zIndex": -1,
+            "id": "89731abb-906e-46fb-b5ab-0c5d7445af2a",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB4",
@@ -75,7 +75,36 @@
               "hasOpenThreats": false,
               "crossingFlows": [],
               "containedElements": [
-                "b129ad7b-4517-5ea0-80f4-7a350b183400",
+                "b129ad7b-4517-5ea0-80f4-7a350b183400"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1215,
+              "y": 439.0000000000001
+            },
+            "size": {
+              "width": 330,
+              "height": 180
+            },
+            "attrs": {
+              "label": {
+                "text": "TB5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "20056639-189a-48e7-a2e0-43f6e42e1a79",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB5",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": [
                 "76788204-0edf-41e5-9688-5a7cda5259de"
               ]
             }
@@ -783,8 +812,8 @@
           },
           {
             "position": {
-              "x": 940,
-              "y": 110
+              "x": 920,
+              "y": 190
             },
             "size": {
               "width": 205,
@@ -900,7 +929,7 @@
           {
             "position": {
               "x": 910,
-              "y": 270
+              "y": 337
             },
             "size": {
               "width": 205,
@@ -1371,8 +1400,8 @@
           },
           {
             "position": {
-              "x": 1312.5,
-              "y": 290
+              "x": 1282.5,
+              "y": 267.5000000000007
             },
             "size": {
               "width": 195,
@@ -2373,6 +2402,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 11,
             "ports": {
               "groups": {
                 "top": {
@@ -2456,7 +2486,6 @@
               ]
             },
             "id": "c252739b-66a3-44fa-9fd5-c38fd1159c6b",
-            "zIndex": 11,
             "data": {
               "type": "tm.Process",
               "name": "5.0\nBackup Terjadwal",
@@ -2474,8 +2503,8 @@
           },
           {
             "position": {
-              "x": 1315,
-              "y": 415
+              "x": 1285,
+              "y": 500
             },
             "size": {
               "width": 190,
@@ -2496,6 +2525,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 12,
             "ports": {
               "groups": {
                 "top": {
@@ -2579,7 +2609,6 @@
               ]
             },
             "id": "76788204-0edf-41e5-9688-5a7cda5259de",
-            "zIndex": 12,
             "data": {
               "type": "tm.Store",
               "name": "D4 Backup Database",
@@ -2598,7 +2627,7 @@
           },
           {
             "position": {
-              "x": 1245,
+              "x": 942.5,
               "y": 70
             },
             "size": {
@@ -2620,6 +2649,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 13,
             "ports": {
               "groups": {
                 "top": {
@@ -2703,7 +2733,6 @@
               ]
             },
             "id": "3c2def3e-3d17-4c5f-8c74-82e60efa5bfe",
-            "zIndex": 13,
             "data": {
               "type": "tm.Store",
               "name": "D3 Log Aplikasi",
