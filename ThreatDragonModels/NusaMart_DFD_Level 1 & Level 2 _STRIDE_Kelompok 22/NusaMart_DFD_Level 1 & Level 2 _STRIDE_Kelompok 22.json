@@ -3,19 +3,19 @@
   "summary": {
     "title": "NusaMart_DFD_Level 1 & Level 2 _STRIDE_Kelompok 22",
     "owner": "Evaluasi Studi Kasus NusaMart",
-    "description": "Berdasarkan Dokumen 2 studi kasus fiktif NusaMart. Fakta kasus dipisahkan dari inferensi proses logis. Kondisi belum diverifikasi bukan temuan kerentanan. Level 1 dan Level 2 Proses 3.0 direvisi (DFD-M01..M15; lihat tag [REVISI DFD-Mxx] pada deskripsi elemen). Model diagram-only: no threats. Keputusan kelompok: TB6 dipertahankan (privilege boundary); 2.6 membaca order [ASUMSI]; status order aktif di 3.1, profil/riwayat di 1.0; rekonsiliasi manual dan refund dibahas di Bagian D; target 25-35 ancaman.",
+    "description": "",
     "id": "05f9c248-1dc9-4db4-a2d8-db0e1d5f065f"
   },
   "detail": {
     "contributors": [],
     "diagrams": [
       {
-        "description": "Revisi: TB2/TB4/TB5 box, aliran balik, ACK webhook, log, backup lewat jalur administrasi, D5, properti HTTPS.",
+        "description": "",
         "diagramType": "STRIDE",
         "id": 0,
         "placeholder": "New STRIDE diagram description",
         "thumbnail": "",
-        "title": "DFD Level 1 - Sistem NusaMart (Revisi)",
+        "title": "DFD Level 1 - Sistem NusaMart",
         "version": "2.6.2",
         "cells": [
           {
@@ -122,8 +122,8 @@
                 "text": "Pengunjung / Pelanggan"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -220,8 +220,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "6131e622-6664-598a-b5ae-d20de09b8d04",
+                  "title": "T-06 Pelanggan menyangkal perubahan alamat atau penerimaan paket",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "[T-06] Skenario: Pelanggan mengklaim tidak pernah mengubah alamat pengiriman atau tidak menerima paket untuk meminta refund/kirim ulang; NusaMart tidak punya jejak perubahan alamat yang cukup.\n\nLikelihood L=2: Perubahan alamat tidak termasuk peristiwa yang dicatat [FAKTA SEC-11 hanya login gagal, error, status order]; resi dan status pengiriman tersimpan [FAKTA Bag. 2.5]. Terjadi bila ada pelanggan beritikad buruk (kondisi tertentu).\n\nImpact I=1: Kerugian per kasus (satu order), paparan terbatas; prosedur refund dibahas di Bagian D laporan.\n\nRisk Score = L x I = 2 x 1 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V2.2.3 (L1): kirim notifikasi aman ke pelanggan setelah perubahan detail akun, termasuk perubahan alamat\n- ASVS 4.0.3 V7.1.4 (L2): log perubahan alamat dan pembuatan order dengan metadata waktu, akun, sesi\n- ASVS 4.0.3 V8.3.5 (L2): akses/perubahan data pribadi diaudit tanpa mencatat datanya sendiri\n\nMengapa: Notifikasi email memberi pelanggan kesempatan menyanggah saat itu juga dan menjadi bukti bagi NusaMart; log menjadi bukti saat sengketa refund.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: memakai email transaksional yang sudah ada (F-11).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "2"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -239,8 +253,8 @@
                 "text": "Staf Operasional"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -337,8 +351,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "e752842f-e19a-5c7b-9961-df782c6f2377",
+                  "title": "T-05 Staf menyangkal perubahan order/pengiriman yang dilakukannya",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "[T-05] Skenario: Terjadi selisih status order atau pengiriman; staf menyangkal telah melakukan perubahan, dan tim tidak dapat membuktikan siapa yang melakukannya.\n\nLikelihood L=2: Log mencatat perubahan status order [FAKTA SEC-11], tetapi tidak disebut apakah memuat identitas pelaku; retensi 14 hari [FAKTA SEC-12] dan tanpa prosedur review [FAKTA SEC-14]. Peristiwa B menunjukkan rekonsiliasi manual memang terjadi [FAKTA, bukan bukti serangan].\n\nImpact I=2: Mengganggu sebagian proses order dan penyelesaian sengketa pelanggan; tidak memengaruhi seluruh layanan.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.1.3 (L2): catat peristiwa keamanan, termasuk aksi staf pada order/pengiriman\n- ASVS 4.0.3 V7.1.4 (L2): setiap log memuat informasi untuk investigasi linimasa (siapa, kapan, apa, nilai lama/baru)\n- ASVS 4.0.3 V1.7.1 (L2): format logging yang seragam di seluruh sistem\n\nMengapa: SEC-11 sudah mencatat perubahan status order, tetapi tanpa identitas pelaku penyangkalan tetap mungkin. Menambah field pelaku membuat rekonsiliasi (Peristiwa B) dapat ditelusuri.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: tambah kolom user_id/IP pada log yang sudah ada; perpanjang retensi (mis. 90 hari) [ASUMSI angka].",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "4"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -707,8 +735,8 @@
                 "text": "Nginx \nReverse \nProxy"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -805,8 +833,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "e4b1167a-1aec-5714-9582-594e50fc2d29",
+                  "title": "T-09 Banjir request ke endpoint publik membuat layanan lambat/tidak tersedia",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "[T-09] Skenario: Bot, scraping, atau lonjakan trafik promosi membanjiri Nginx dan backend (login, katalog, checkout) hingga waktu respons naik dan checkout gagal.\n\nLikelihood L=2: Peristiwa A: checkout melambat sekitar 40 menit saat CPU dan koneksi database naik, penyebab belum dipastikan [FAKTA, bukan bukti serangan]; firewall hanya membatasi port [FAKTA SEC-08]; monitoring hanya CPU/memori/ketersediaan [FAKTA SEC-13]; rate limiting tidak disebut.\n\nImpact I=3: Satu lingkungan produksi [FAKTA Bag. 1]; gangguan menghentikan transaksi semua pelanggan, termasuk saat promosi hingga 600 order/hari [FAKTA Bag. 1, Bag. 10].\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V11.1.4 (L1): anti-automation terhadap panggilan berlebihan dan serangan DoS\n- ASVS 4.0.3 V8.1.4 (L2): deteksi dan alert jumlah request tidak normal per IP/pengguna/jam\n- ASVS 4.0.3 V1.14.1 (L2): pisahkan komponen lewat reverse proxy dan aturan firewall (Nginx sebagai titik pembatas)\n\nMengapa: Peristiwa A menunjukkan sistem rentan lambat saat beban tinggi, dan monitoring hanya CPU/memori (SEC-13). Rate limit di Nginx menahan beban sebelum sampai ke backend dan database.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: limit_req/limit_conn Nginx, cache katalog, CDN tier gratis [ASUMSI]; prioritas tinggi menjelang promosi.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "6"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -823,8 +865,8 @@
                 "text": "1.0 \nAkun \n& Sesi"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -921,8 +963,61 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "c7167686-9cb5-5f99-a12f-e191e75a7411",
+                  "title": "T-01 Pengambilalihan akun pelanggan lewat credential stuffing/brute force login",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "[T-01] Skenario: Penyerang mencoba daftar email+password bocoran dari layanan lain secara otomatis ke endpoint login pelanggan (F-01) untuk masuk sebagai pelanggan sah.\n\nLikelihood L=2: Login gagal direkam [FAKTA SEC-11] dan password disimpan salted hash [FAKTA SEC-02], tetapi hash tidak mencegah percobaan online. Rate limiting/lockout tidak disebut di baseline, dan belum ada review log [FAKTA SEC-14]. Berhasil hanya bila pelanggan memakai ulang password (kondisi tertentu).\n\nImpact I=2: Akun pelanggan berisi nama, telepon, alamat, dan riwayat order [FAKTA Bag. 6]; dampak per akun, bukan seluruh sistem. NusaMart tidak menyimpan kredensial instrumen pembayaran [FAKTA Bag. 2.4].\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V2.2.1 (L1): kontrol anti-automation pada login pelanggan (rate limit per IP dan per akun, soft lockout, jeda bertambah; maks. 100 gagal/jam/akun)\n- ASVS 4.0.3 V2.1.7 (L1): cek password terhadap daftar password bocor saat registrasi, login, dan ganti password\n- ASVS 4.0.3 V7.2.1 (L2): catat semua keputusan autentikasi (berhasil dan gagal)\n\nMengapa: Salted hash (SEC-02) tidak menghentikan percobaan online; yang memutus credential stuffing adalah pembatasan percobaan dan penolakan password bocor. Log memberi bukti bila serangan terjadi.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Prioritas tinggi, biaya rendah: limit_req Nginx + lockout di backend (1-2 hari kerja).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "4"
+                },
+                {
+                  "id": "f097c13e-0dbb-5128-9e61-165aba372f00",
+                  "title": "T-02 Pembajakan/fiksasi sesi pelanggan setelah login",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "[T-02] Skenario: Penyerang memperoleh atau menanamkan token sesi (session fixation, cookie tanpa atribut aman, atau token dicuri lewat skrip berbahaya) lalu memakai sesi korban untuk melihat profil dan mengubah alamat.\n\nLikelihood L=2: HTTPS dipakai [FAKTA SEC-01] sehingga penyadapan jaringan sulit. Konfigurasi cookie dan rotasi sesi setelah autentikasi [BELUM DIVERIFIKASI, Bag. 8.1]; ancaman terjadi jika kontrol tersebut tidak ada/lemah dan ada kondisi tambahan (mis. XSS atau link fiksasi).\n\nImpact I=2: Dampak terbatas pada akun yang sesinya dibajak (data pribadi dan alamat), sebagian pelanggan.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V3.2.1 (L1): buat token sesi baru setiap kali login (cegah session fixation)\n- ASVS 4.0.3 V3.4.1/V3.4.2/V3.4.3 (L1): cookie sesi ber-atribut Secure, HttpOnly, dan SameSite\n- ASVS 4.0.3 V3.4.4 (L1): gunakan prefiks __Host- pada cookie sesi\n- ASVS 4.0.3 V3.3.2 (L1): re-autentikasi berkala setelah idle atau masa sesi tertentu\n\nMengapa: Konfigurasi cookie dan rotasi sesi belum diverifikasi (8.1). Atribut cookie menutup pencurian token lewat skrip/HTTP dan rotasi menutup fiksasi, tanpa mengubah alur checkout.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya hampir nol: konfigurasi framework/Nginx; verifikasi dengan DevTools browser.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "4"
+                },
+                {
+                  "id": "ba60ed34-1f44-5e83-a68d-808af79f5d01",
+                  "title": "T-07 Akses profil/alamat/riwayat order pelanggan lain (IDOR)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "[T-07] Skenario: Pelanggan login mengganti ID akun/alamat/order pada request profil atau riwayat (F-01/F-02) sehingga membaca data pelanggan lain, lalu mengenumerasi ID secara otomatis.\n\nLikelihood L=2: Pemeriksaan otorisasi server-side termasuk akses antar pelanggan [BELUM DIVERIFIKASI, Bag. 8.1]; aplikasi membedakan role [FAKTA SEC-05] tetapi itu bukan kontrol per objek. Ancaman terjadi jika pemeriksaan kepemilikan objek tidak ada; tidak ada security testing wajib sebelum rilis [FAKTA SEC-21].\n\nImpact I=3: Bila terjadi, enumerasi dapat memaparkan nama, telepon, alamat dari banyak dari sekitar 12.000 akun [FAKTA Bag. 1]; bertentangan dengan prioritas perlindungan data pelanggan [FAKTA Bag. 10].\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.2.1 (L1): lindungi data dan API dari IDOR pada operasi baca/ubah/hapus\n- ASVS 4.0.3 V4.1.1 (L1): kontrol akses ditegakkan di lapisan server tepercaya, bukan di JavaScript frontend\n- ASVS 4.0.3 V4.1.2 (L1): atribut yang dipakai kontrol akses (mis. user_id) tidak dapat dimanipulasi pengguna; ambil dari sesi\n\nMengapa: Ancaman ini berdampak ke banyak pelanggan sekaligus; pemeriksaan kepemilikan objek di server adalah satu-satunya kontrol yang efektif, dan murah bila diterapkan terpusat.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Prioritas tinggi: waktu developer + uji manual dua akun; tanpa biaya lisensi.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "6"
+                },
+                {
+                  "id": "909c35d0-f94b-59b0-af82-12c30cb630b3",
+                  "title": "T-11 Mass assignment pada update profil untuk menaikkan role",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "[T-11] Skenario: Pelanggan menambahkan field seperti role=admin pada request update profil; jika backend menyalin semua field ke tabel akun, akun pelanggan berubah menjadi staf/admin.\n\nLikelihood L=1: Perlu kondisi implementasi spesifik (role disimpan di tabel yang sama [ASUMSI] dan tidak ada allow-list field); tidak ada indikator di kasus. Otorisasi server-side [BELUM DIVERIFIKASI, Bag. 8.1]; tanpa security testing wajib [FAKTA SEC-21].\n\nImpact I=3: Role admin memberi akses ke akun staf, konfigurasi, dan seluruh data [FAKTA Bag. 2.6, Bag. 3]; dampak besar.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V5.1.2 (L1): lindungi dari mass parameter assignment (allow-list field per endpoint)\n- ASVS 4.0.3 V4.1.2 (L1): atribut kontrol akses seperti role tidak dapat diubah pengguna\n- ASVS 4.0.3 V4.1.1 (L1): kontrol akses ditegakkan di server\n\nMengapa: Satu field role yang ikut tersimpan cukup untuk menjadikan pelanggan admin; allow-list field menutup jalur ini sepenuhnya.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: DTO/allow-list pada endpoint profil.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": "3"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -1171,8 +1266,8 @@
                 "text": "4.0 \nPemrosesan \nPengiriman"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -1269,8 +1364,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "c7da370b-b825-5fa5-9d2c-b4f2dda40609",
+                  "title": "T-03 Order belum lunas diproses kirim atau status/resi diubah tanpa hak",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "[T-03] Skenario: Staf (sengaja/keliru) atau akun staf yang disusupi memproses pengiriman untuk order yang belum berstatus dibayar, atau mengubah status/resi sehingga barang keluar tanpa pembayaran.\n\nLikelihood L=2: Matriks hak akses perubahan status pembayaran belum formal [FAKTA Bag. 3]; kontrol perubahan status di sisi server [BELUM DIVERIFIKASI, Bag. 8.1]. Butuh akses dashboard staf (kondisi tertentu), tetapi staf hanya memakai password [FAKTA SEC-04].\n\nImpact I=2: Kerugian barang/ongkir pada sebagian order dan beban rekonsiliasi; mirip kelemahan proses pada Peristiwa B [FAKTA, bukan bukti serangan].\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V11.1.1 (L1): 4.0 hanya memproses order yang telah melewati langkah sebelumnya (status Paid dari 3.6), tanpa lompat langkah\n- ASVS 4.0.3 V4.1.3 (L1): least privilege; hanya role yang ditugaskan boleh mengubah status/resi\n- ASVS 4.0.3 V1.4.4 (L2): satu mekanisme kontrol akses terpusat untuk fungsi order/pengiriman\n\nMengapa: Masalahnya adalah transisi status yang tidak dijaga; aturan urutan langkah di backend mencegah barang dikirim untuk order yang belum dibayar, apa pun yang diklik staf.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: pemeriksaan state di backend + matriks role sederhana (Bag. 3).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "4"
+                },
+                {
+                  "id": "1243ab40-57bb-5fbd-9154-0c71d700317e",
+                  "title": "T-12 Pemanggilan fungsi pengiriman tanpa role yang sesuai",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "[T-12] Skenario: Pengguna dengan role lebih rendah (pelanggan atau staf di luar penugasan) memanggil endpoint 4.0 secara langsung untuk membuat permintaan pengiriman atau melihat data penerima.\n\nLikelihood L=2: Pemeriksaan otorisasi di seluruh endpoint [BELUM DIVERIFIKASI, Bag. 8.1]; matriks hak akses rinci belum formal [FAKTA Bag. 3]. Perlu pengetahuan endpoint API (kondisi tertentu).\n\nImpact I=2: Memengaruhi sebagian order dan data alamat penerima; tidak seluruh layanan.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.1.3 (L1): least privilege; fungsi pengiriman hanya untuk role yang berwenang\n- ASVS 4.0.3 V4.1.1 (L1): penegakan di server\n- ASVS 4.0.3 V7.2.2 (L2): catat semua keputusan akses yang gagal\n\nMengapa: Matriks hak akses belum formal (Bag. 3); pemeriksaan role di setiap endpoint 4.0 mencegah pemanggilan langsung, dan log akses gagal menjadi tanda dini penyalahgunaan.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: middleware role di backend.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": "4"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -2514,12 +2636,14 @@
                 "text": "D4 Backup Database"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -2615,13 +2739,40 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": true,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "7dd3dc22-c211-5aca-b3e9-92883c48ad8e",
+                  "title": "T-08 Paparan salinan backup database",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "[T-08] Skenario: Kredensial atau izin akses layanan backup bocor/salah konfigurasi sehingga pihak tidak berhak mengunduh salinan database lengkap.\n\nLikelihood L=1: Backup berada di layanan cloud terpisah secara logis [FAKTA SEC-16] sehingga perlu akses ke akun/layanan tersebut (kondisi sulit). Enkripsi dan kontrol akses backup tidak disebut [BELUM DIVERIFIKASI, mengikuti Bag. 8.1 untuk rahasia/akses].\n\nImpact I=3: Backup memuat seluruh isi D1: akun, password hash, alamat, order [FAKTA Bag. 4, Bag. 6]; dampak besar ke seluruh pelanggan.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V8.1.6 (L3): backup disimpan secara aman agar tidak dicuri atau dirusak (enkripsi, akses terbatas)\n- ASVS 4.0.3 V1.8.1 (L2): klasifikasikan data; backup = Sangat Sensitif\n- ASVS 4.0.3 V1.8.2 (L2): tetapkan persyaratan perlindungan (enkripsi, integritas, retensi) untuk level itu\n\nMengapa: Backup memuat seluruh D1; enkripsi dan akun backup terpisah membuat kebocoran kredensial aplikasi tidak otomatis membuka backup. V8.1.6 adalah L3, tetapi diambil karena enkripsi sisi penyedia cloud umumnya tanpa biaya [ASUMSI].\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: aktifkan enkripsi bawaan layanan backup + akun/peran khusus backup.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "3"
+                },
+                {
+                  "id": "a19aa1f3-047f-5bca-aff6-1547cde7d851",
+                  "title": "T-10 Backup terhapus/rusak sehingga pemulihan gagal",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "[T-10] Skenario: Ransomware, kesalahan administrasi, atau kegagalan job menghapus/merusak salinan backup tanpa diketahui; saat D1 rusak, data tidak dapat dipulihkan tepat waktu.\n\nLikelihood L=1: Backup otomatis tiap malam [FAKTA SEC-15] di layanan terpisah logis [FAKTA SEC-16] menurunkan peluang keduanya rusak bersamaan (kondisi sulit). Namun uji pemulihan tidak terjadwal [FAKTA SEC-17].\n\nImpact I=3: RTO/RPO belum ditetapkan [FAKTA SEC-18]; kehilangan data order/pembayaran berdampak besar ke transaksi dan layanan.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V8.1.5 (L3): backup rutin dan uji pemulihan data secara berkala\n- ASVS 4.0.3 V8.1.6 (L3): backup terlindung dari pencurian atau kerusakan (versioning/immutable)\n- ASVS 4.0.3 V1.8.2 (L2): persyaratan integritas dan retensi untuk data backup\n\nMengapa: Backup sudah ada (SEC-15/16), tetapi uji restore tidak terjadwal (SEC-17) dan RTO/RPO belum ada (SEC-18). Tanpa uji restore, kegagalan pemulihan baru diketahui saat insiden.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: jadwal uji restore triwulanan di lingkungan test + alert job gagal; RTO/RPO dibahas di Bagian D.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": "3"
+                }
+              ]
             }
           },
           {
@@ -2638,12 +2789,14 @@
                 "text": "D3 Log Aplikasi"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -2739,13 +2892,27 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": true,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "ba209863-170d-54bc-b92f-24dd560cddaf",
+                  "title": "T-04 Log aplikasi diubah/dihapus untuk menghapus jejak",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "[T-04] Skenario: Pihak yang sudah memperoleh akses ke server aplikasi menghapus atau mengubah entri log login gagal/perubahan status order agar aktivitasnya tidak terlacak.\n\nLikelihood L=1: Log berada di server aplikasi [ASUMSI DFD-M11]; akses SSH administratif dibatasi lewat jalur administrasi [FAKTA SEC-09] dan firewall [FAKTA SEC-08], sehingga perlu akses yang sulit. Integritas/audit log [BELUM DIVERIFIKASI, Bag. 8.1].\n\nImpact I=2: Menghambat investigasi dan rekonsiliasi; log hanya disimpan 14 hari [FAKTA SEC-12] tanpa review [FAKTA SEC-14]. Tidak langsung merusak transaksi.\n\nRisk Score = L x I = 1 x 2 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.3.3 (L2): log keamanan terlindung dari akses dan modifikasi tidak sah\n- ASVS 4.0.3 V1.7.2 (L2): kirim log ke sistem jarak jauh/terpisah untuk analisis\n- ASVS 4.0.3 V7.3.1 (L2): encode data log untuk mencegah log injection\n\nMengapa: Log yang hanya ada di server aplikasi ikut hilang jika server dibobol. Salinan di sistem terpisah menjaga bukti untuk investigasi.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah-sedang: layanan log cloud tier murah/gratis [ASUMSI]; prioritas menengah.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "2"
+                }
+              ]
             }
           },
           {
@@ -2967,8 +3134,8 @@
             },
             "vertices": [
               {
-                "x": 1040,
-                "y": 160
+                "x": 1060,
+                "y": 150
               }
             ]
           },
@@ -3017,8 +3184,8 @@
             },
             "vertices": [
               {
-                "x": 1040,
-                "y": 160
+                "x": 1030,
+                "y": 195
               }
             ]
           },
@@ -3117,8 +3284,8 @@
             },
             "vertices": [
               {
-                "x": 856,
-                "y": 407
+                "x": 855,
+                "y": 385
               }
             ]
           },
@@ -3167,8 +3334,8 @@
             },
             "vertices": [
               {
-                "x": 856,
-                "y": 407
+                "x": 855,
+                "y": 430
               }
             ]
           },
@@ -3517,8 +3684,8 @@
             },
             "vertices": [
               {
-                "x": 805,
-                "y": 497
+                "x": 795,
+                "y": 480
               }
             ]
           },
@@ -3567,8 +3734,8 @@
             },
             "vertices": [
               {
-                "x": 805,
-                "y": 497
+                "x": 825,
+                "y": 520
               }
             ]
           },
@@ -3718,7 +3885,7 @@
             "vertices": [
               {
                 "x": 1220,
-                "y": 620
+                "y": 565
               }
             ]
           },
@@ -3768,7 +3935,7 @@
             "vertices": [
               {
                 "x": 1220,
-                "y": 620
+                "y": 600
               }
             ]
           },
@@ -3818,7 +3985,7 @@
             "vertices": [
               {
                 "x": 1220,
-                "y": 620
+                "y": 640
               }
             ]
           },
@@ -3868,7 +4035,7 @@
             "vertices": [
               {
                 "x": 1220,
-                "y": 620
+                "y": 680
               }
             ]
           },
@@ -4752,7 +4919,7 @@
             },
             "vertices": [
               {
-                "x": 1100,
+                "x": 1125,
                 "y": 580
               }
             ]
@@ -4802,20 +4969,20 @@
             },
             "vertices": [
               {
-                "x": 1100,
-                "y": 580
+                "x": 1075,
+                "y": 605
               }
             ]
           }
         ]
       },
       {
-        "description": "Revisi: TB2 box, Email ke zona eksternal, hapus Order eligible dan 4.0 (balancing), simpan referensi provider, D3/D5, properti HTTPS.",
+        "description": "",
         "diagramType": "STRIDE",
         "id": 1,
         "placeholder": "New STRIDE diagram description",
         "thumbnail": "",
-        "title": "DFD Level 2 - Checkout dan Pembayaran (Proses 3.0) (Revisi)",
+        "title": "DFD Level 2 - Checkout dan Pembayaran (Proses 3.0)",
         "version": "2.6.2",
         "cells": [
           {
@@ -4843,7 +5010,11 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [],
-              "containedElements": []
+              "containedElements": [
+                "6e74231c-cc95-5ca3-b9a7-517dc737c706",
+                "165baa75-3fa9-51ea-ab2e-7689cacc30d4",
+                "6f7a5236-37f6-5727-962a-15aa9af5d970"
+              ]
             }
           },
           {
@@ -4858,6 +5029,10 @@
             "attrs": {
               "text": {
                 "text": "Pelanggan / Browser"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5
               }
             },
             "visible": true,
@@ -4953,8 +5128,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "2c8608e8-8b27-565f-b841-fa7599019670",
+                  "title": "T-18 Pelanggan menyangkal membuat order atau mengklaim sudah membayar",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "[T-18] Skenario: Pelanggan menyangkal membuat order, atau mengklaim sudah membayar padahal status provider belum Paid, sehingga staf harus memutuskan secara manual.\n\nLikelihood L=2: Order Pending Payment dan referensi provider tersimpan [FAKTA Bag. 2.3, DFD-M08], tetapi bukti pembuatan order per sesi tidak disebut dicatat. Terjadi bila ada pelanggan beritikad buruk (kondisi tertentu).\n\nImpact I=1: Kerugian dan beban layanan per kasus; terbatas.\n\nRisk Score = L x I = 2 x 1 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.1.4 (L2): catat pembuatan order dengan akun, sesi, waktu, dan referensi provider\n- ASVS 4.0.3 V2.2.3 (L1): notifikasi aman kepada pelanggan (email konfirmasi order)\n- ASVS 4.0.3 V11.1.7 (L2): pantau kejadian tidak biasa dari sisi logika bisnis (mis. banyak klaim sudah bayar)\n\nMengapa: Bukti order dan referensi provider membuat keputusan staf mengacu ke data, bukan klaim pelanggan; email konfirmasi menjadi bukti kedua.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: memakai F-11 dan log yang ada.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": "2"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -5088,8 +5277,8 @@
                 "text": "3.1 \nValidasi Sesi \n& Checkout"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5186,8 +5375,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "02ebc031-acd9-5832-af17-2dd2a21733ee",
+                  "title": "T-19 Melihat status/detail order milik pelanggan lain",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "[T-19] Skenario: Pelanggan login mengganti ID order pada GET order status sehingga 3.1 mengembalikan status, nominal, dan instruksi bayar order orang lain.\n\nLikelihood L=2: Kontrol akses objek pada SELECT order sendiri [BELUM DIVERIFIKASI, Bag. 8.1]; ID order berurutan memudahkan enumerasi [ASUMSI]. Terjadi jika pemeriksaan kepemilikan tidak ada.\n\nImpact I=2: Respons dirancang terbatas (Status terbatas), sehingga paparan sebagian data order sebagian pelanggan; lebih kecil dari paparan profil lengkap (T-07).\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.2.1 (L1): lindungi endpoint status order dari IDOR\n- ASVS 4.0.3 V4.1.2 (L1): ID pemilik diambil dari sesi, tidak dari parameter\n- ASVS 4.0.3 V8.3.4 (L1): identifikasi data sensitif dan tetapkan kebijakan penanganannya (respons hanya field minimum)\n\nMengapa: Pemeriksaan kepemilikan di server menutup enumerasi order; ID acak (UUID) menjadi lapisan tambahan yang murah.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: satu pengecekan di 3.1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": "4"
+                },
+                {
+                  "id": "c830339f-9f6f-58d6-b484-11fcb081a91f",
+                  "title": "T-23 Pelanggan memanggil fungsi ubah status pembayaran yang khusus internal",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "[T-23] Skenario: Pelanggan menemukan endpoint ubah status/rekonsiliasi (untuk staf) dan memanggilnya dengan sesi pelanggan untuk menandai order sendiri sebagai Paid.\n\nLikelihood L=1: Endpoint tidak tampak di UI pelanggan, sehingga perlu enumerasi API (kondisi sulit). Namun hak akses perubahan status pembayaran belum formal [FAKTA Bag. 3] dan otorisasi seluruh endpoint [BELUM DIVERIFIKASI, Bag. 8.1].\n\nImpact I=3: Transaksi palsu dan pengiriman tanpa pembayaran; dampak besar.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.1.3 (L1): fungsi ubah status pembayaran hanya untuk role eksplisit\n- ASVS 4.0.3 V4.1.1 (L1): penegakan di server\n- ASVS 4.0.3 V13.1.4 (L2): keputusan otorisasi di tingkat URI/router dan di tingkat resource\n\nMengapa: Hak ubah status pembayaran belum formal (Bag. 3). Otorisasi berlapis (router + resource) mencegah pelanggan memanggil endpoint internal meskipun menemukannya.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: middleware role.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": "3"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -5204,8 +5420,8 @@
                 "text": "3.2 \nHarga, Stok \n& Total"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5302,8 +5518,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "b849d284-c849-5925-a4a5-78e148ac6444",
+                  "title": "T-15 Manipulasi kuantitas/item keranjang untuk mengubah total",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "[T-15] Skenario: Pelanggan mengubah request checkout dengan kuantitas nol/negatif/sangat besar, item nonaktif, atau ID produk tak sesuai sehingga total transaksi salah atau stok kacau.\n\nLikelihood L=2: Harga dibaca dari database oleh backend [FAKTA Bag. 2.3], sehingga manipulasi harga langsung sulit; validasi kuantitas dan item di sisi server tidak disebut [ASUMSI belum diketahui]. Mudah dicoba dengan proxy browser bila validasi lemah, namun butuh kondisi celah validasi.\n\nImpact I=2: Selisih nilai transaksi atau stok pada sebagian order; dapat terdeteksi saat rekonsiliasi.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V5.1.3 (L1): validasi positif kuantitas dan ID produk (rentang, allow-list)\n- ASVS 4.0.3 V5.1.4 (L1): data terstruktur bertipe kuat dan divalidasi skema\n- ASVS 4.0.3 V11.1.3 (L1): batas per pengguna untuk transaksi (maks. kuantitas per item/order)\n- ASVS 4.0.3 V1.5.3 (L2): validasi input ditegakkan di lapisan server tepercaya\n\nMengapa: Harga sudah diambil dari database (Bag. 2.3); celah tersisa ada pada kuantitas/item. Validasi skema di server menutupnya tanpa menambah langkah bagi pelanggan.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: library validasi skema JSON.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": "4"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -5320,8 +5550,8 @@
                 "text": "3.3 \nBuat Pending \nPayment"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5418,8 +5648,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "80650df2-b049-5e58-9832-ba6975442544",
+                  "title": "T-21 Penimbunan stok lewat order Pending Payment massal",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "[T-21] Skenario: Bot membuat banyak order Pending Payment saat promosi sehingga stok terkunci atau database terbebani, dan pelanggan sah tidak dapat checkout.\n\nLikelihood L=2: Peristiwa A menunjukkan checkout melambat saat beban database naik [FAKTA, bukan bukti serangan]; anti-automation dan batas order per pengguna tidak disebut; konsistensi stok perlu diuji [FAKTA deskripsi 3.3].\n\nImpact I=3: Gangguan checkout semua pelanggan pada saat transaksi tertinggi (promosi) [FAKTA Bag. 1, Bag. 10].\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V11.1.4 (L1): anti-automation pada checkout\n- ASVS 4.0.3 V11.1.3 (L1): batas per pengguna (maks. order Pending per akun)\n- ASVS 4.0.3 V11.1.5 (L1): batas logika bisnis: order Pending kedaluwarsa dan stok dilepas otomatis\n- ASVS 4.0.3 V11.1.8 (L2): alert saat aktivitas otomatis terdeteksi\n\nMengapa: Penimbunan stok terjadi tepat saat promosi (beban tertinggi). Batas Pending per akun dan masa kedaluwarsa menjaga stok tetap tersedia bagi pembeli sah tanpa menambah langkah checkout.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: logika backend + rate limit Nginx.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": "6"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -5550,6 +5794,10 @@
             "attrs": {
               "text": {
                 "text": "Payment Gateway"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5
               }
             },
             "visible": true,
@@ -5645,8 +5893,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "5caef76c-08f7-5f1a-97ba-6ad7fc6b5900",
+                  "title": "T-14 Pihak lain menyamar sebagai payment gateway pada pembuatan transaksi",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "[T-14] Skenario: Jika URL endpoint gateway pada konfigurasi diubah atau validasi sertifikat TLS di backend dimatikan, 3.4 menerima instruksi VA/QRIS dari pihak palsu sehingga pelanggan membayar ke tujuan yang salah.\n\nLikelihood L=1: Komunikasi memakai HTTPS [FAKTA SEC-01, DFD-M09]; penyerang perlu akses ubah konfigurasi D5 atau posisi MITM dengan validasi sertifikat dimatikan (kondisi sulit). Penyimpanan konfigurasi [BELUM DIVERIFIKASI, Bag. 8.1].\n\nImpact I=3: Dana pelanggan hilang dan kepercayaan rusak; dampak besar ke transaksi.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V9.2.1 (L2): koneksi ke server memakai sertifikat TLS tepercaya dan tervalidasi\n- ASVS 4.0.3 V9.2.3 (L2): koneksi terenkripsi ke sistem eksternal yang menyangkut fungsi sensitif diautentikasi\n- ASVS 4.0.3 V12.6.1 (L1): allow list tujuan request keluar (hanya domain gateway, ekspedisi, email)\n\nMengapa: Validasi sertifikat dan allow list tujuan membuat backend menolak gateway palsu meskipun konfigurasi diubah.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: konfigurasi klien HTTP dan firewall keluar.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": "3"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -5664,8 +5926,8 @@
                 "text": "3.5 \nTerima & \nVerifikasi \nWebhook"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5762,8 +6024,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "506ff2ac-40af-57c0-8904-e0cf8ad74bcb",
+                  "title": "T-13 Webhook pembayaran palsu menandai order sebagai lunas",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "[T-13] Skenario: Penyerang mengirim request ke endpoint webhook publik (F-06) yang meniru payment gateway dengan status PAID untuk order miliknya, sehingga 3.6 mengubah order menjadi dibayar tanpa pembayaran nyata.\n\nLikelihood L=2: Endpoint webhook menerima request dari internet [FAKTA Bag. 4.1]; autentikasi webhook dan validasi status [BELUM DIVERIFIKASI, Bag. 8.1]. Meski begitu, eksploitasi butuh kondisi tertentu: (1) mengetahui URL endpoint penerima webhook, (2) menyusun struktur payload JSON yang diterima parser sistem, dan (3) mengetahui order_id/referensi transaksi valid yang sedang berstatus Pending Payment agar lolos validasi logika bisnis. Karena itu L=2 (rubrik: dapat terjadi dengan kondisi tertentu); jika terbukti tidak ada verifikasi signature sama sekali, L dinaikkan ke 3.\n\nImpact I=3: Barang terkirim tanpa pembayaran dan data transaksi tidak akurat; bertentangan dengan kebutuhan nominal/status yang akurat [FAKTA Bag. 10].\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V13.2.6 (L2): pastikan header dan payload webhook tepercaya dan tidak diubah; gunakan tanda tangan per pesan (HMAC/signature dari gateway) di atas TLS\n- ASVS 4.0.3 V6.4.1 (L2): webhook secret untuk verifikasi HMAC disimpan di secrets management, tidak di kode\n- ASVS 4.0.3 V13.2.2 (L1): validasi skema JSON payload webhook sebelum diproses\n- ASVS 4.0.3 V5.1.3 (L1): validasi positif isi payload (reference, nominal, status) terhadap order tersimpan\n- ASVS 4.0.3 V11.1.5 (L1): batas logika bisnis dari threat modeling: status Paid hanya bila nominal cocok dan dikonfirmasi ke API gateway\n\nMengapa: Endpoint webhook terbuka ke internet (Bag. 4.1); tanpa verifikasi tanda tangan siapa pun dapat mengirim status PAID. Verifikasi HMAC disediakan gateway sehingga murah dan tidak mengubah checkout pelanggan.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Prioritas tertinggi untuk alur pembayaran; biaya rendah (beberapa hari kerja).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": "6"
+                },
+                {
+                  "id": "20a49723-8dc7-5900-93e4-86aad3db5e1b",
+                  "title": "T-24 Injeksi SQL melalui field referensi pada payload webhook",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "[T-24] Skenario: Penyerang menyisipkan perintah SQL pada field reference/order_id webhook; jika query dibangun dengan penggabungan string, penyerang dapat membaca atau mengubah data D1.\n\nLikelihood L=1: Perlu celah implementasi (tidak memakai parameterized query); tidak ada indikator di kasus. Tidak ada kewajiban security testing sebelum rilis [FAKTA SEC-21] dan peer review tidak selalu ada [FAKTA SEC-20].\n\nImpact I=3: Akses ke database order, akun, dan pembayaran; dampak besar.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V5.3.4 (L1): parameterized query/ORM untuk semua akses database\n- ASVS 4.0.3 V5.1.3 (L1): validasi positif format reference webhook\n- ASVS 4.0.3 V1.2.1 (L2): akun OS/layanan dengan hak minimum (termasuk akun DB aplikasi)\n- ASVS 4.0.3 V7.4.1 (L1): pesan error generik tanpa detail query\n\nMengapa: Parameterized query menutup SQL injection di sumbernya; hak minimum akun DB membatasi kerusakan bila ada celah lain. Penting karena belum ada security testing wajib (SEC-21).\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: praktik coding + review checklist.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": "3"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -5780,8 +6069,8 @@
                 "text": "3.6 \nPerbarui \nStatus & \nRekonsiliasi"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5878,8 +6167,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false
+              "threats": [
+                {
+                  "id": "64431a0a-2767-52c2-b9a0-ba6a87b75131",
+                  "title": "T-16 Webhook ganda/terlambat merusak status order (race/replay)",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "[T-16] Skenario: Notifikasi yang sama dikirim ulang atau diterima tidak berurutan; tanpa idempotency, 3.6 memproses dua kali atau mengubah status mundur (mis. Paid menjadi Expired), dan dapat bertabrakan dengan rekonsiliasi manual.\n\nLikelihood L=2: Replay/duplicate handling dan idempotency [BELUM DIVERIFIKASI, Bag. 8.1]; gateway lazim mengirim ulang webhook [ASUMSI]. Peristiwa B menunjukkan status pernah terlambat cocok dengan provider [FAKTA, bukan bukti serangan], indikator kelemahan proses.\n\nImpact I=3: Status pembayaran tidak akurat memengaruhi pengiriman, refund, dan laporan banyak order, terutama saat promosi.\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V11.1.6 (L2): cegah TOCTOU/race condition pada operasi sensitif (update status atomik dengan transaksi dan penguncian)\n- ASVS 4.0.3 V11.1.1 (L1): hanya transisi status berurutan yang sah (state machine Pending -> Paid -> Diproses)\n- ASVS 4.0.3 V1.11.2 (L2): alur bernilai tinggi tidak berbagi state yang tidak tersinkronisasi\n\nMengapa: Webhook dapat datang ganda/tidak berurutan dan Peristiwa B menunjukkan status pernah tidak cocok. Idempotency (simpan ID event gateway) dan state machine membuat pemrosesan ulang tidak merusak status.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: unique constraint ID event + transaksi DB; prioritas tinggi.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": "6"
+                },
+                {
+                  "id": "a9ab18b8-8041-574a-abba-0a90952b9ef0",
+                  "title": "T-17 Perubahan status pembayaran tidak dapat dibuktikan sumbernya",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "[T-17] Skenario: Status order berubah (oleh webhook atau koreksi manual saat rekonsiliasi) dan kemudian disengketakan; tidak jelas apakah perubahan berasal dari gateway, sistem, atau staf.\n\nLikelihood L=2: Perubahan status order dicatat [FAKTA SEC-11], tetapi metadata sumber/aktor tidak disebut; retensi 14 hari [FAKTA SEC-12] bisa lebih pendek dari masa sengketa; tanpa review [FAKTA SEC-14]. Rekonsiliasi manual terjadi [FAKTA Peristiwa B].\n\nImpact I=2: Sengketa dan rekonsiliasi pada sebagian order; tidak menghentikan layanan.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.1.4 (L2): log status memuat sumber (ID event gateway/akun staf), waktu, status lama dan baru\n- ASVS 4.0.3 V7.1.3 (L2): catat peristiwa relevan keamanan, termasuk koreksi status manual\n- ASVS 4.0.3 V7.3.3 (L2): log terlindung dari modifikasi\n\nMengapa: Sengketa status hanya dapat diselesaikan bila sumber perubahan terbukti; menyimpan payload webhook mentah memperkuat bukti saat rekonsiliasi.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: perluas log SEC-11 yang sudah ada.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": "4"
+                }
+              ],
+              "hasOpenThreats": true
             }
           },
           {
@@ -6532,7 +6848,13 @@
             },
             "target": {
               "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
-            }
+            },
+            "vertices": [
+              {
+                "x": 540,
+                "y": 175
+              }
+            ]
           },
           {
             "shape": "flow",
@@ -7145,12 +7467,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "e847a1a2-c54f-57ab-854d-402e1e857616",
+                  "title": "T-22 Webhook tidak terproses saat endpoint lambat sehingga order tertahan",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "[T-22] Skenario: Saat beban tinggi atau error backend, webhook F-06 gagal/timeout; jika retry gateway habis, order tetap Pending meski pelanggan sudah membayar.\n\nLikelihood L=2: Peristiwa B (status terlambat cocok) dan Peristiwa A (backend lambat) [FAKTA, bukan bukti serangan] menunjukkan kondisi ini dapat terjadi; penanganan kegagalan dan rekonsiliasi otomatis [BELUM DIVERIFIKASI, Bag. 8.1].\n\nImpact I=2: Sebagian order tertunda pengirimannya dan perlu rekonsiliasi manual; data tidak hilang.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.4.2 (L2): exception handling di seluruh kode untuk kondisi error yang diharapkan maupun tidak\n- ASVS 4.0.3 V4.1.5 (L1): kontrol gagal secara aman (tidak menandai Paid saat error)\n- ASVS 4.0.3 V11.1.7 (L2): pantau kejadian tidak biasa (order Pending terlalu lama setelah pembayaran)\n\nMengapa: Webhook yang gagal membuat order tertahan (Peristiwa B). Endpoint ringan (terima-simpan-proses asinkron) ditambah job rekonsiliasi yang menanyakan status ke gateway mengurangi rekonsiliasi manual.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah-sedang: job terjadwal sederhana; ASVS 4.0.3 tidak punya requirement eksplisit untuk antrean/retry, sehingga ini praktik pelengkap.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": "4"
+                }
+              ],
               "trustBoundaryIds": []
             },
             "labels": [
@@ -7175,7 +7511,16 @@
                 "x": 1240,
                 "y": 320
               }
-            ]
+            ],
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            }
           },
           {
             "shape": "flow",
@@ -7656,7 +8001,13 @@
             },
             "target": {
               "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
-            }
+            },
+            "vertices": [
+              {
+                "x": 555,
+                "y": 215
+              }
+            ]
           },
           {
             "shape": "flow",
@@ -8017,12 +8368,14 @@
                 "text": "D5 Konfigurasi &\nRahasia Integrasi"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -8118,13 +8471,27 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": true,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "d4365570-8d55-5465-92bf-bc6705268ae6",
+                  "title": "T-20 Kebocoran API key gateway atau webhook secret",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "[T-20] Skenario: API key payment gateway atau webhook secret bocor (tersimpan di repository, file konfigurasi terbaca luas, atau log), sehingga penyerang dapat membuat transaksi atas nama NusaMart atau memalsukan webhook yang lolos verifikasi.\n\nLikelihood L=2: Integrasi memakai kredensial [FAKTA SEC-22]; penyimpanan, rotasi, dan pembatasan akses secret [BELUM DIVERIFIKASI, Bag. 8.1]. Repository privat [FAKTA SEC-19] tetapi peer review hanya bila reviewer tersedia [FAKTA SEC-20], sehingga secret dapat ikut ter-commit (kondisi tertentu).\n\nImpact I=3: Secret yang bocor menggagalkan kontrol T-13 dan berdampak ke seluruh transaksi.\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V2.10.4 (L2): API key dan secret integrasi dikelola aman, tidak di source code atau repository\n- ASVS 4.0.3 V6.4.1 (L2): gunakan solusi secrets management (key vault) untuk menyimpan dan mengontrol akses secret\n- ASVS 4.0.3 V1.6.3 (L2): semua key dan password dapat diganti (proses rotasi terdefinisi)\n\nMengapa: Secret bocor menggagalkan verifikasi webhook (T-13). Memindahkan secret dari repo ke secret manager dan menyiapkan rotasi membatasi dampak kebocoran.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: secret manager cloud atau variabel lingkungan berizin terbatas + secret scanning gratis di repository [ASUMSI]; prioritas tinggi.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": "6"
+                }
+              ]
             }
           },
           {
@@ -8360,7 +8727,7 @@
         ]
       },
       {
-        "description": "BARU: dekomposisi Proses 2.0 Katalog & Admin (Tahap 3). Balancing dengan Level 1: Baca katalog, F-09 katalog/admin, Katalog/stok, F-04/F-09 update, Produk/stok, F-10, flow D5.",
+        "description": "",
         "diagramType": "STRIDE",
         "id": 2,
         "placeholder": "New STRIDE diagram description",
@@ -8393,7 +8760,11 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [],
-              "containedElements": []
+              "containedElements": [
+                "9221fa9f-5786-4907-bf61-16f2735204d0",
+                "387959c1-2731-43ca-84ff-9ae8b7bf36c6",
+                "9ed83db5-c2a7-472c-91ee-ec4d79e6f305"
+              ]
             }
           },
           {
@@ -8421,7 +8792,9 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [],
-              "containedElements": []
+              "containedElements": [
+                "aa346125-dc84-4a4d-ba85-aa59e578c6dd"
+              ]
             }
           },
           {
@@ -8449,7 +8822,12 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [],
-              "containedElements": []
+              "containedElements": [
+                "2594d48f-b834-42de-b4ef-6c93fd09f01b",
+                "0aaf66ac-6206-47c1-b48a-6d11ee84cae6",
+                "1513aeef-5c2f-48f9-8cde-3e80744ba1e2",
+                "70abf96a-f710-4ca6-85fe-480c782b320a"
+              ]
             }
           },
           {
@@ -8583,8 +8961,8 @@
                 "text": "Staf Operasional (Dashboard)"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -8681,8 +9059,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "656bf3d7-cebe-50c7-a8b8-d6c806b261d4",
+                  "title": "T-25 Pengambilalihan akun staf operasional tanpa MFA",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "[T-25] Skenario: Penyerang memperoleh password staf melalui phishing atau password reuse, lalu login ke dashboard internal yang dapat diakses dari internet.\n\nLikelihood L=3: Staf memakai password tanpa MFA [FAKTA SEC-04]; dashboard diakses melalui internet [FAKTA Bag. 4.1]; ada 8 staf operasional [FAKTA Bag. 1]. Relatif mudah karena kontrol relevan (MFA) memang tidak ada.\n\nImpact I=3: Staf dapat mengubah katalog, harga, stok, dan memproses order serta melihat data penerima [FAKTA Bag. 2.5, 2.6, Bag. 3]; dampak besar ke transaksi dan data pelanggan.\n\nRisk Score = L x I = 3 x 3 = 9 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.3.1 (L1): antarmuka administratif (dashboard staf/admin) memakai MFA; wajibkan TOTP untuk akun staf\n- ASVS 4.0.3 V2.8.1 (L1): kode TOTP memiliki masa berlaku terbatas\n- ASVS 4.0.3 V2.8.4 (L2): kode TOTP hanya dapat dipakai sekali dalam masa berlakunya\n- ASVS 4.0.3 V2.2.1 (L1): anti-automation pada login staf\n- ASVS 4.0.3 V2.1.7 (L1): tolak password bocor\n- ASVS 4.0.3 V7.2.1 (L2): catat semua keputusan autentikasi staf\n\nMengapa: Staf tanpa MFA (SEC-04) adalah celah yang sudah pasti ada dan dashboard dapat diakses dari internet. MFA TOTP seperti admin (SEC-03) memutus phishing dan password reuse.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Mitigasi termurah dengan dampak terbesar: aplikasi authenticator gratis; kemungkinan modul OTP admin bisa dipakai ulang [ASUMSI].",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": "9"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -8700,8 +9092,8 @@
                 "text": "Administrator (Dashboard)"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -8798,8 +9190,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "11ea9e9b-b718-5d4c-bb5e-cd5652fa683b",
+                  "title": "T-26 Akun administrator diambil alih dengan melewati OTP",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "[T-26] Skenario: Penyerang memperoleh password admin dan mencoba melewati OTP, misalnya lewat alur reset password yang tidak meminta OTP atau kode OTP yang dapat dipakai ulang.\n\nLikelihood L=1: Administrator memakai password + OTP [FAKTA SEC-03], sehingga perlu kondisi sulit (celah alur reset atau OTP). Detail implementasi OTP/reset tidak diberikan [ASUMSI belum diketahui].\n\nImpact I=3: Admin mengelola akun staf, konfigurasi, dan rahasia integrasi [FAKTA Bag. 2.6]; dampak besar.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V2.5.6 (L1): pemulihan akun/reset password memakai mekanisme aman dan tidak melewati OTP\n- ASVS 4.0.3 V2.8.1 (L1): TOTP memiliki masa berlaku\n- ASVS 4.0.3 V2.8.4 (L2): TOTP hanya dapat dipakai sekali dalam masa berlakunya\n- ASVS 4.0.3 V1.2.4 (L2): semua jalur autentikasi memiliki kekuatan kontrol yang konsisten (tanpa jalur lemah)\n\nMengapa: MFA admin sudah ada (SEC-03); yang perlu dijaga adalah celah di sekitarnya (reset password, kode dipakai ulang, endpoint login lama).\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: review konfigurasi OTP dan alur reset.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": "3"
+                },
+                {
+                  "id": "513ada6d-7444-5546-90cc-7682a16b04e2",
+                  "title": "T-30 Perubahan akun staf/role atau konfigurasi oleh admin tidak terlacak",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "[T-30] Skenario: Akun staf dibuat, role dinaikkan, atau konfigurasi diubah tanpa jejak; saat terjadi masalah, tidak dapat dibuktikan siapa yang melakukannya.\n\nLikelihood L=2: Perubahan akun/konfigurasi tidak disebut dalam log [FAKTA SEC-11]; pencatatan persetujuan perubahan tidak konsisten [FAKTA Bag. 9]; tidak ada review akses berkala [FAKTA SEC-06]. Administrator hanya sedikit dan ber-OTP [FAKTA SEC-03], sehingga kondisi tertentu.\n\nImpact I=2: Melemahkan akuntabilitas proses internal; dampak tidak langsung ke sebagian proses.\n\nRisk Score = L x I = 2 x 2 = 4 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.1.3 (L2): catat perubahan akun, role, dan konfigurasi\n- ASVS 4.0.3 V7.1.4 (L2): metadata pelaku dan waktu\n- ASVS 4.0.3 V1.7.2 (L2): kirim log ke sistem terpisah\n\nMengapa: Pencatatan persetujuan perubahan tidak konsisten (Bag. 9) dan tidak ada review akses (SEC-06); log aksi admin memulihkan akuntabilitas.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah; organisasi: form/tiket persetujuan perubahan sederhana.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": "4"
+                }
+              ],
+              "hasOpenThreats": true,
               "providesAuthentication": false
             }
           },
@@ -8937,8 +9356,8 @@
                 "text": "2.1 \nLayani Katalog \nPublik"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -9035,12 +9454,39 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "anonim",
-              "threats": []
+              "threats": [
+                {
+                  "id": "e99479b8-2fc2-5532-9d47-6568b4966aeb",
+                  "title": "T-32 API katalog publik mengembalikan field internal",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "[T-32] Skenario: Endpoint katalog publik mengembalikan seluruh objek produk, termasuk field internal (mis. harga modal, catatan staf, produk draft) yang tidak tampil di UI.\n\nLikelihood L=2: Katalog dapat dibaca tanpa login [FAKTA Bag. 2.2], sehingga siapa pun dapat melihat respons API; terjadi bila respons tidak difilter (kondisi tertentu).\n\nImpact I=1: Paparan terbatas pada informasi bisnis internal, bukan data pelanggan.\n\nRisk Score = L x I = 2 x 1 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V8.3.4 (L1): identifikasi data sensitif/internal dan kebijakan penanganannya\n- ASVS 4.0.3 V4.1.3 (L1): least privilege; data internal hanya untuk role internal\n- ASVS 4.0.3 V8.1.3 (L2): minimalkan data yang dikirim dalam respons\n\nMengapa: Katalog terbuka tanpa login (Bag. 2.2); DTO respons publik terpisah memastikan hanya field publik yang keluar.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": "2"
+                },
+                {
+                  "id": "c10acc38-5599-5e22-9b5f-da85e66d36f9",
+                  "title": "T-33 Scraping/banjir request katalog membebani database bersama checkout",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "[T-33] Skenario: Bot scraping atau pencarian berat ke katalog publik memicu banyak query ke PostgreSQL yang sama dengan checkout, sehingga checkout ikut melambat.\n\nLikelihood L=2: Katalog terbuka tanpa login [FAKTA Bag. 2.2]; katalog dan checkout memakai PostgreSQL yang sama [FAKTA Bag. 4]; Peristiwa A menunjukkan beban database memperlambat checkout [FAKTA, bukan bukti serangan]; rate limiting tidak disebut.\n\nImpact I=3: Mengganggu transaksi semua pelanggan pada satu lingkungan produksi [FAKTA Bag. 1].\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V11.1.4 (L1): anti-automation/rate limit pada endpoint katalog\n- ASVS 4.0.3 V8.1.4 (L2): alert jumlah request tidak normal\n- ASVS 4.0.3 V1.14.1 (L2): Nginx sebagai titik pembatas (cache katalog, pemisahan beban) sebelum request mencapai backend dan database\n\nMengapa: Katalog dan checkout memakai PostgreSQL yang sama (Bag. 4); cache katalog di Nginx dan rate limit memisahkan beban baca publik dari transaksi.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: cache Nginx + CDN gambar [ASUMSI]; praktik pelengkap: paginasi, batas hasil, timeout query.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 33,
+                  "score": "6"
+                }
+              ]
             }
           },
           {
@@ -9057,8 +9503,8 @@
                 "text": "2.2 \nValidasi Sesi \n& Role Internal"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -9155,12 +9601,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "terautentikasi",
-              "threats": []
+              "threats": [
+                {
+                  "id": "97daee06-ec22-595a-8dab-381ea5a48224",
+                  "title": "T-35 Staf mengakses fungsi khusus admin karena cek role lemah",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "[T-35] Skenario: Staf operasional memanggil endpoint kelola akun (2.5) atau konfigurasi (2.6) secara langsung; jika role hanya dicek di menu dashboard, staf mendapat hak admin.\n\nLikelihood L=2: Aplikasi membedakan role [FAKTA SEC-05], tetapi otorisasi server-side di seluruh endpoint [BELUM DIVERIFIKASI, Bag. 8.1] dan matriks hak akses belum formal [FAKTA Bag. 3]. Perlu akun staf (kondisi tertentu), mudah didapat karena SEC-04.\n\nImpact I=3: Hak admin memberi kendali atas akun staf, konfigurasi, dan rahasia integrasi; dampak besar.\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.1.1 (L1): otorisasi di server, bukan hanya menyembunyikan menu\n- ASVS 4.0.3 V4.1.3 (L1): least privilege; fungsi 2.5/2.6 hanya untuk role admin\n- ASVS 4.0.3 V1.4.4 (L2): satu mekanisme kontrol akses terpusat yang dilalui semua request\n- ASVS 4.0.3 V7.2.2 (L2): catat akses yang ditolak sebagai indikator\n\nMengapa: SEC-05 membedakan role, tetapi efektivitasnya di semua endpoint belum diverifikasi. Kontrol akses terpusat (middleware) mencegah satu endpoint terlewat.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah; uji dengan akun staf memanggil URL admin.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 35,
+                  "score": "6"
+                }
+              ]
             }
           },
           {
@@ -9177,8 +9637,8 @@
                 "text": "2.3 \nKelola Produk \n& Media"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -9275,12 +9735,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "staf",
-              "threats": []
+              "threats": [
+                {
+                  "id": "51e923e6-6c45-5393-9ec9-3afe45710c77",
+                  "title": "T-34 Unggahan file media berukuran sangat besar",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "[T-34] Skenario: Staf (keliru) atau akun staf yang disusupi mengunggah file gambar sangat besar atau sangat banyak, sehingga pemrosesan dan penyimpanan terbebani.\n\nLikelihood L=1: Unggah hanya dapat dilakukan staf berwenang [FAKTA Bag. 2.2], perlu akses akun staf (kondisi sulit); validasi ukuran file tidak disebut.\n\nImpact I=2: Gangguan pada proses katalog dan biaya storage; tidak menghentikan checkout.\n\nRisk Score = L x I = 1 x 2 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V12.1.1 (L1): tolak file besar yang dapat memenuhi storage atau menyebabkan DoS\n- ASVS 4.0.3 V12.2.1 (L2): validasi tipe file berdasarkan isi (gambar saja)\n- ASVS 4.0.3 V12.1.3 (L2): kuota ukuran dan jumlah file per pengguna\n\nMengapa: Upload hanya oleh staf, tetapi akun staf tanpa MFA (SEC-04); batas ukuran dan tipe file mencegah penyalahgunaan maupun kesalahan.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya nol: konfigurasi client_max_body_size Nginx + validasi backend.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 34,
+                  "score": "2"
+                }
+              ]
             }
           },
           {
@@ -9297,8 +9771,8 @@
                 "text": "2.4 \nUbah Harga \n& Stok"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -9395,12 +9869,39 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "staf",
-              "threats": []
+              "threats": [
+                {
+                  "id": "32557ade-71de-5321-bfe7-6654c0c5e81b",
+                  "title": "T-27 Perubahan harga/stok tidak sah atau keliru",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "[T-27] Skenario: Akun staf yang disusupi atau staf yang keliru mengubah harga (mis. menjadi sangat rendah) atau stok; 3.2 langsung memakai nilai baru saat checkout.\n\nLikelihood L=2: Matriks hak akses perubahan harga belum formal [FAKTA Bag. 3]; kontrol perubahan harga/stok [BELUM DIVERIFIKASI, Bag. 8.1]. Perlu akses akun staf (kondisi tertentu), yang dipermudah oleh SEC-04.\n\nImpact I=3: Harga salah memengaruhi semua order yang masuk sampai terdeteksi, terutama saat promosi; kerugian finansial besar.\n\nRisk Score = L x I = 2 x 3 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V4.1.3 (L1): hanya role tertentu yang boleh mengubah harga\n- ASVS 4.0.3 V11.1.5 (L1): batas logika bisnis (mis. perubahan harga di atas X% atau di bawah harga minimum perlu konfirmasi)\n- ASVS 4.0.3 V4.3.3 (L2): otorisasi tambahan (step-up/segregation of duties) untuk perubahan bernilai tinggi\n\nMengapa: Harga langsung dipakai 3.2 saat checkout; satu perubahan salah berdampak ke semua order. Batas perubahan dan konfirmasi tambahan menahan kesalahan maupun akun yang disusupi.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: validasi rentang harga di backend; step-up cukup untuk perubahan massal.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": "6"
+                },
+                {
+                  "id": "329ae1c2-b8bf-5825-befd-9ea2234dcba9",
+                  "title": "T-29 Perubahan harga/stok tidak tercatat sehingga dapat disangkal",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Repudiation",
+                  "description": "[T-29] Skenario: Terjadi selisih harga atau stok; tidak ada catatan siapa mengubah apa dan kapan, sehingga staf dapat menyangkal dan penyebab tidak dapat ditelusuri.\n\nLikelihood L=3: Log hanya mencakup login gagal, error server, dan perubahan status order [FAKTA SEC-11]; perubahan harga/stok tidak termasuk. Karena jejak memang tidak dicatat, penyangkalan relatif mudah.\n\nImpact I=2: Investigasi dan koreksi pada sebagian produk/order; tidak menghentikan layanan.\n\nRisk Score = L x I = 3 x 2 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V7.1.3 (L2): jadikan perubahan harga/stok peristiwa yang wajib dicatat\n- ASVS 4.0.3 V7.1.4 (L2): log memuat akun staf, waktu, nilai lama dan baru\n- ASVS 4.0.3 V7.3.3 (L2): log terlindung dari modifikasi\n\nMengapa: SEC-11 tidak mencakup perubahan harga/stok, sehingga penyangkalan saat ini mudah. Tabel audit sederhana langsung menutup celah ini.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: tabel audit/trigger database.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": "6"
+                }
+              ]
             }
           },
           {
@@ -9417,8 +9918,8 @@
                 "text": "2.5 \nKelola Akun \nStaf & Role"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -9515,12 +10016,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "administrator",
-              "threats": []
+              "threats": [
+                {
+                  "id": "536d97bf-f2c2-5369-85f3-756a591d767b",
+                  "title": "T-36 Akun staf yang pindah unit/keluar tetap memegang hak lama",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "[T-36] Skenario: Staf berpindah tugas atau keluar, tetapi akun dan sesinya masih aktif dengan role lama, sehingga hak berlebih dapat dipakai pemilik akun atau pihak yang memperoleh kredensialnya.\n\nLikelihood L=3: Peristiwa C: akses staf yang pindah unit baru ditinjau beberapa hari kemudian [FAKTA, tanpa laporan penyalahgunaan]; tidak ada jadwal review akses [FAKTA SEC-06]. Kondisi ini sudah pernah terjadi sehingga relatif mudah terulang.\n\nImpact I=2: Hak staf lama terbatas pada fungsi staf (katalog, order) untuk sebagian waktu; dampak pada sebagian proses.\n\nRisk Score = L x I = 3 x 2 = 6 (High).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V3.3.1 (L1): logout/kedaluwarsa membatalkan token sesi\n- ASVS 4.0.3 V4.1.3 (L1): hak akses dicabut/disesuaikan saat staf berpindah tugas (least privilege)\n- ASVS 4.0.3 V3.3.4 (L2): sesi aktif dapat dilihat dan diakhiri\n\nMengapa: Peristiwa C menunjukkan pencabutan akses terlambat. Menonaktifkan akun harus langsung mengakhiri sesinya, dan review akses bulanan menutup SEC-06.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya nol-rendah: fitur nonaktif akun + checklist offboarding/mutasi bulanan (organisasi).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 36,
+                  "score": "6"
+                }
+              ]
             }
           },
           {
@@ -9762,7 +10277,7 @@
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
-              "storesCredentials": true,
+              "storesCredentials": false,
               "storesInventory": true,
               "threats": []
             }
@@ -10010,7 +10525,7 @@
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
-              "storesCredentials": true,
+              "storesCredentials": false,
               "storesInventory": false,
               "threats": []
             }
@@ -10029,12 +10544,14 @@
                 "text": "D2 Cloud Object Storage"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -10130,13 +10647,27 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
-              "storesCredentials": true,
+              "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "51b95522-0fad-5fe7-a144-6a0bfbd8c262",
+                  "title": "T-28 Objek media produk diganti karena izin bucket terlalu longgar",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "[T-28] Skenario: Jika bucket object storage mengizinkan tulis publik atau kredensial unggah terlalu luas, pihak luar mengganti gambar produk dengan konten menyesatkan.\n\nLikelihood L=1: Pengaturan akses object storage [BELUM DIVERIFIKASI, Bag. 8.1]; perlu salah konfigurasi izin tulis (kondisi sulit, lebih jarang dari baca publik).\n\nImpact I=2: Merusak tampilan katalog dan reputasi; data media bersifat publik [ASUMSI klasifikasi], tidak menyentuh transaksi.\n\nRisk Score = L x I = 1 x 2 = 2 (Low).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V12.4.1 (L1): file dari sumber tidak tepercaya disimpan dengan izin terbatas\n- ASVS 4.0.3 V12.3.1 (L1): nama/metadata file dari pengguna tidak dipakai langsung untuk path penyimpanan\n- ASVS 4.0.3 V1.2.1 (L2): akun layanan backend ke object storage dengan hak minimum (tulis hanya oleh backend)\n\nMengapa: Akses object storage belum diverifikasi (8.1). Izin tulis hanya untuk akun layanan backend mencegah pihak luar mengganti media.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya nol: kebijakan bucket + versioning bawaan penyedia [ASUMSI].",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": "2"
+                }
+              ]
             }
           },
           {
@@ -11096,8 +11627,8 @@
             },
             "vertices": [
               {
-                "x": 1240,
-                "y": 160
+                "x": 1235,
+                "y": 140
               }
             ]
           },
@@ -11146,8 +11677,8 @@
             },
             "vertices": [
               {
-                "x": 1240,
-                "y": 160
+                "x": 1225,
+                "y": 190
               }
             ]
           },
@@ -11895,7 +12426,7 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -11916,12 +12447,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "cc4aa52d-0e69-569e-8c07-d24e4165e12c",
+                  "title": "T-31 Nilai rahasia integrasi tampil di halaman konfigurasi admin",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "[T-31] Skenario: Halaman konfigurasi menampilkan API key atau webhook secret dalam bentuk utuh; nilai dapat terlihat, tersalin, atau tersimpan di cache browser admin.\n\nLikelihood L=1: Hanya administrator ber-OTP yang mengakses fungsi ini [FAKTA SEC-03]; apakah secret ditampilkan [BELUM DIVERIFIKASI, Bag. 8.1 penyimpanan/akses secret]. Perlu kondisi sulit.\n\nImpact I=3: Secret yang terpapar memungkinkan pemalsuan webhook dan transaksi (lihat T-13, T-20); dampak besar.\n\nRisk Score = L x I = 1 x 3 = 3 (Medium).",
+                  "mitigation": "Mitigasi (OWASP ASVS 4.0.3):\n- ASVS 4.0.3 V6.4.1 (L2): secret dikelola di secrets management, terpisah dari konfigurasi biasa\n- ASVS 4.0.3 V8.1.3 (L2): minimalkan data dalam request/response (secret tidak dikirim ke frontend; tampilkan tersamar)\n- ASVS 4.0.3 V8.1.1 (L2): data sensitif tidak di-cache di komponen server/proxy\n\nMengapa: Secret yang tampil utuh di halaman admin dapat tersalin atau tersimpan di cache; menampilkan versi tersamar tidak mengganggu kerja admin.\n\nBiaya/prioritas (UMKM, tim IT 2 orang, anggaran maks. Rp60 juta/6 bulan): Biaya rendah: ubah tampilan halaman konfigurasi.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": "3"
+                }
+              ],
               "trustBoundaryIds": []
             },
             "labels": [
@@ -12020,6 +12565,6 @@
     ],
     "diagramTop": 3,
     "reviewer": "",
-    "threatTop": 1000
+    "threatTop": 36
   }
 }
