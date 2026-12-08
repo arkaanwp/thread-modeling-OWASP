@@ -3,7 +3,7 @@
   "summary": {
     "title": "NusaMart_DFD_Level 1 & Level 2 _STRIDE_Kelompok 22",
     "owner": "Evaluasi Studi Kasus NusaMart",
-    "description": "Berdasarkan Dokumen 2 studi kasus fiktif NusaMart. Fakta kasus dipisahkan dari inferensi proses logis. Kondisi belum diverifikasi bukan temuan kerentanan. Level 1 dan Level 2 Proses 3.0 direvisi (DFD-M01..M15; lihat tag [REVISI DFD-Mxx] pada deskripsi elemen). Model diagram-only: no threats.",
+    "description": "Berdasarkan Dokumen 2 studi kasus fiktif NusaMart. Fakta kasus dipisahkan dari inferensi proses logis. Kondisi belum diverifikasi bukan temuan kerentanan. Level 1 dan Level 2 Proses 3.0 direvisi (DFD-M01..M15; lihat tag [REVISI DFD-Mxx] pada deskripsi elemen). Model diagram-only: no threats. Keputusan kelompok: TB6 dipertahankan (privilege boundary); 2.6 membaca order [ASUMSI]; status order aktif di 3.1, profil/riwayat di 1.0; rekonsiliasi manual dan refund dibahas di Bagian D; target 25-35 ancaman.",
     "id": "05f9c248-1dc9-4db4-a2d8-db0e1d5f065f"
   },
   "detail": {
@@ -916,7 +916,7 @@
             "id": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f",
             "data": {
               "name": "1.0 \nAkun \n& Sesi",
-              "description": "Login dan registrasi pelanggan, login staf/admin (OTP admin, SEC-03), profil dan order milik pengguna. Proses logis di Backend REST API. [REVISI DFD-M15]",
+              "description": "Login dan registrasi pelanggan, login staf/admin (OTP admin, SEC-03), profil dan riwayat order umum milik pengguna. Status pembayaran/order aktif pasca-checkout ditangani 3.1 (Level 2 Proses 3.0). Proses logis di Backend REST API. [REVISI DFD-M15]",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -1032,7 +1032,7 @@
             "id": "1cd1e83d-9aa8-56cc-acd5-cba561c82063",
             "data": {
               "name": "2.0 \nKatalog \n& Admin",
-              "description": "Katalog publik; pengubahan produk, harga dan stok dengan role; kelola akun staf/role, laporan dan konfigurasi sistem (Bag. 2.6). Proses logis. [REVISI DFD-M15] Didekomposisi pada DFD Level 2 Proses 2.0.",
+              "description": "Katalog publik; pengubahan produk, harga dan stok dengan role; kelola akun staf/role, laporan dan konfigurasi sistem (Bag. 2.6). Proses logis. [REVISI DFD-M15] Didekomposisi pada DFD Level 2 Proses 2.0. Fungsi refund (Bag. 3) tidak dimodelkan karena mekanismenya tidak dijabarkan studi kasus; celah tata kelolanya dibahas di Bagian D.",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -5181,7 +5181,7 @@
             "id": "0446113b-08d2-53c5-8f92-e60e54ce52d1",
             "data": {
               "name": "3.1 \nValidasi Sesi \n& Checkout",
-              "description": "Subproses logis Backend API: autentikasi, otorisasi order pemilik, validasi format/cart dan alamat.",
+              "description": "Subproses logis Backend API: autentikasi, otorisasi order pemilik, validasi format/cart dan alamat. Juga menangani pengecekan status pembayaran/order aktif pasca-checkout (GET order status -> Periksa pemilik order -> SELECT order sendiri -> Status terbatas), termasuk titik uji akses antar-pelanggan/IDOR [BELUM DIVERIFIKASI, 8.1]. Profil dan riwayat umum akun ditangani 1.0 Akun & Sesi (Level 1).",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -5873,7 +5873,7 @@
             "id": "88199f3d-19f8-59d3-ad15-9609fe36b64c",
             "data": {
               "name": "3.6 \nPerbarui \nStatus & \nRekonsiliasi",
-              "description": "Subproses logis Backend API: transisi status/idempotency dan rekonsiliasi; kontrol belum terverifikasi. Perubahan status dicatat ke log (SEC-11). [REVISI DFD-M04/M11]",
+              "description": "Subproses logis Backend API: transisi status/idempotency dan rekonsiliasi; kontrol belum terverifikasi. Perubahan status dicatat ke log (SEC-11). [REVISI DFD-M04/M11] Rekonsiliasi manual (Peristiwa B) tidak dimodelkan sebagai alur DFD; dibahas di Bagian D laporan dan dikaitkan ke ancaman pada 3.6.",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -7583,7 +7583,7 @@
             "data": {
               "type": "tm.Flow",
               "name": "GET order status",
-              "description": "Permintaan lihat status [REVISI DFD-M09: HTTPS]",
+              "description": "Permintaan lihat status pembayaran/order aktif pasca-checkout [REVISI DFD-M09: HTTPS]",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -7667,7 +7667,7 @@
             "data": {
               "type": "tm.Flow",
               "name": "SELECT order sendiri",
-              "description": "Kontrol akses objek harus diuji",
+              "description": "Kontrol akses objek harus diuji: hanya order milik pemohon (otorisasi antar-pelanggan [BELUM DIVERIFIKASI, 8.1]).",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -8392,24 +8392,8 @@
               "description": "PostgreSQL di jaringan privat tanpa IP publik; akses hanya lewat jalur aplikasi/administrasi (Bag. 4.1, SEC-07).",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [
-                "db9a9b82-956b-4716-8d05-8de12f099d9d",
-                "d4fea156-fdbe-472f-8285-910f8b8ef492",
-                "bf5a7130-b288-45ed-a969-73059d7c76ee",
-                "b5477f3a-d13f-45f0-ba74-34af08183471",
-                "d955ca2c-e49e-4d68-9b6a-4981a62cabb8",
-                "c26a3d7c-a337-4b8e-a5ee-fca598c98fb3",
-                "bf45e99c-24d4-4681-a811-6cd533bbb697",
-                "6164b958-2b8d-49cc-8cbe-91eff40097e3",
-                "556367ec-bcc8-4532-adb8-4c597116fde8",
-                "3e1062c8-5014-48ef-8284-be149be8f25f",
-                "006d3350-3966-4ded-a4fb-421ab32bb2cc"
-              ],
-              "containedElements": [
-                "9221fa9f-5786-4907-bf61-16f2735204d0",
-                "387959c1-2731-43ca-84ff-9ae8b7bf36c6",
-                "9ed83db5-c2a7-472c-91ee-ec4d79e6f305"
-              ]
+              "crossingFlows": [],
+              "containedElements": []
             }
           },
           {
@@ -8436,15 +8420,8 @@
               "description": "Cloud Object Storage di luar jaringan privat DB [ASUMSI zona]; akses [BELUM DIVERIFIKASI, 8.1]. Sama dengan TB4 di Level 1.",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [
-                "38acfeb7-c7de-47e5-a547-8b4fe2665463",
-                "fb989e30-b8a5-4ed5-b3e3-1f3ce59684b6",
-                "3169f413-333e-4153-a6f0-7f08fd0f4b7b",
-                "a4882031-f07c-404d-8fa9-abb51215f1b8"
-              ],
-              "containedElements": [
-                "aa346125-dc84-4a4d-ba85-aa59e578c6dd"
-              ]
+              "crossingFlows": [],
+              "containedElements": []
             }
           },
           {
@@ -8468,36 +8445,11 @@
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB6 Batas hak akses internal",
-              "description": "Boundary logis (hak akses), bukan zona jaringan [ASUMSI pemodelan]: operasi berhak istimewa 2.3-2.6 hanya boleh dicapai lewat validasi sesi dan role di 2.2.",
+              "description": "Privilege boundary (batas tingkat otorisasi), bukan zona jaringan [ASUMSI pemodelan]. Memisahkan akses publik tanpa autentikasi (2.1 baca katalog) dari operasi internal berhak istimewa (2.3-2.6) yang hanya boleh dicapai lewat validasi sesi dan role di 2.2. Relevan karena staf operasional login tanpa MFA (SEC-04) sedangkan administrator memakai MFA (SEC-03), role dibedakan (SEC-05) tetapi matriks hak akses fungsi sensitif belum formal (Bag. 3) dan tanpa review akses (SEC-06). Titik analisis ancaman Spoofing dan Elevation of Privilege.",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [
-                "cc3abcae-297d-47f2-8204-d145280e6e21",
-                "84e502ae-ea04-4764-bb83-7a9411424e48",
-                "0f838c5b-ddd0-45ae-8ce3-f53c0267436e",
-                "a166489c-23fb-4636-9339-fde5087ca06a",
-                "d955ca2c-e49e-4d68-9b6a-4981a62cabb8",
-                "3169f413-333e-4153-a6f0-7f08fd0f4b7b",
-                "a4882031-f07c-404d-8fa9-abb51215f1b8",
-                "578faf9b-6fab-4fce-8f25-844692a86e38",
-                "c26a3d7c-a337-4b8e-a5ee-fca598c98fb3",
-                "bf45e99c-24d4-4681-a811-6cd533bbb697",
-                "8aa5f1ef-a26e-46c0-bd69-b314edc0f74f",
-                "6164b958-2b8d-49cc-8cbe-91eff40097e3",
-                "556367ec-bcc8-4532-adb8-4c597116fde8",
-                "9f94fa4b-f7f7-41b5-81ab-de2a69ac02c4",
-                "3e1062c8-5014-48ef-8284-be149be8f25f",
-                "006d3350-3966-4ded-a4fb-421ab32bb2cc",
-                "5a9f1e1e-9d38-4a50-84e3-11e4f2f9e55c",
-                "dc54a377-9cad-424e-b796-2ada1cb2d08e",
-                "ea7afdd2-82dc-4517-af2e-ee93a737e5b2"
-              ],
-              "containedElements": [
-                "2594d48f-b834-42de-b4ef-6c93fd09f01b",
-                "0aaf66ac-6206-47c1-b48a-6d11ee84cae6",
-                "1513aeef-5c2f-48f9-8cde-3e80744ba1e2",
-                "70abf96a-f710-4ca6-85fe-480c782b320a"
-              ]
+              "crossingFlows": [],
+              "containedElements": []
             }
           },
           {
@@ -9679,7 +9631,7 @@
             "data": {
               "type": "tm.Process",
               "name": "2.6 \nLaporan & \nKonfigurasi",
-              "description": "Subproses logis: laporan [ASUMSI: dari data order] dan konfigurasi sistem (Bag. 2.6).",
+              "description": "Subproses logis: laporan dan konfigurasi sistem (Bag. 2.6). Sumber data laporan dari tabel order [ASUMSI]: Bag. 2.6 menyebut fitur laporan, tetapi F-01..F-11 tidak merinci aliran baca untuk laporan; asumsi terbatas sesuai Bag. 4.2. Titik analisis Information Disclosure (staf melihat data transaksi di luar tugasnya karena matriks akses belum rinci, Bag. 3).",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -10050,7 +10002,7 @@
             "data": {
               "type": "tm.Store",
               "name": "D1 PostgreSQL: Order & Pembayaran",
-              "description": "Data order untuk laporan [ASUMSI]. Bagian dari PostgreSQL yang sama (tampilan logis).",
+              "description": "Data order yang dibaca 2.6 untuk laporan [ASUMSI, baca-saja]. Bagian dari PostgreSQL yang sama (tampilan logis).",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -10842,9 +10794,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Baca sesi & role"
@@ -10898,9 +10848,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Status akun & role"
@@ -10954,9 +10902,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Request produk terotorisasi"
@@ -11001,9 +10947,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Request harga/stok terotorisasi"
@@ -11048,9 +10992,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Request kelola akun terotorisasi"
@@ -11095,9 +11037,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Request laporan/konfigurasi"
@@ -11142,9 +11082,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Query katalog"
@@ -11194,9 +11132,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Data katalog"
@@ -11246,9 +11182,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "e07395a4-6809-4995-a19e-433d6cc7d03c"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "F-10 minta media"
@@ -11298,9 +11232,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "e07395a4-6809-4995-a19e-433d6cc7d03c"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "F-10 media produk"
@@ -11350,10 +11282,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Tulis produk"
@@ -11398,10 +11327,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "e07395a4-6809-4995-a19e-433d6cc7d03c",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "F-10 unggah gambar"
@@ -11451,10 +11377,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "e07395a4-6809-4995-a19e-433d6cc7d03c",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "F-10 kunci/URL objek"
@@ -11504,9 +11427,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Hasil kelola produk"
@@ -11551,10 +11472,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Harga/stok saat ini"
@@ -11604,10 +11522,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Update harga/stok"
@@ -11657,9 +11572,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Hasil ubah harga/stok"
@@ -11709,10 +11622,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Daftar akun staf"
@@ -11762,10 +11672,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Buat/ubah/nonaktifkan akun"
@@ -11815,9 +11722,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Hasil kelola akun"
@@ -11857,7 +11762,7 @@
             "data": {
               "type": "tm.Flow",
               "name": "Query laporan",
-              "description": "Agregasi order [ASUMSI].",
+              "description": "[ASUMSI] Query baca-saja (read-only) agregasi order untuk laporan (Bag. 2.6, Bag. 4.2).",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -11867,10 +11772,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Query laporan"
@@ -11910,7 +11812,7 @@
             "data": {
               "type": "tm.Flow",
               "name": "Data laporan",
-              "description": "Order, nominal, status.",
+              "description": "[ASUMSI] Order, nominal, status untuk laporan; baca-saja. Potensi paparan data transaksi bila otorisasi laporan tidak dibatasi (Bag. 3).",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -11920,10 +11822,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "79e834c0-d9e5-4024-9853-b65cdaf7a0e8",
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Data laporan"
@@ -11973,9 +11872,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Ubah konfigurasi"
@@ -12025,9 +11922,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Konfigurasi saat ini"
@@ -12077,9 +11972,7 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "97c740b4-8bc6-47f4-8585-5bab03249eac"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Laporan / konfigurasi"
